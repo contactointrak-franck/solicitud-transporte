@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<title>INTRAK S.A.S. — Solicitud de Servicio de Transporte</title>
+<style>
+  body { margin:0; padding:0; background:#f0f2f5; font-family:Arial,sans-serif; }
+  table { border-collapse:collapse; }
+  td { padding:0; }
+
+  .wrap { max-width:680px; margin:24px auto; background:#fff;
+          border:1px solid #d0d5dd; border-radius:6px; overflow:hidden; }
+
+  .header { background:#1B4F8A; padding:20px 28px 16px; }
+  .header-brand { color:#fff; font-size:20px; font-weight:bold; letter-spacing:-0.3px; }
+  .header-sub   { color:#B5D4F4; font-size:11px; margin-top:2px; }
+  .header-title { color:#E6F1FB; font-size:13px; margin-top:10px;
+                  border-top:1px solid rgba(255,255,255,0.2); padding-top:10px; }
+  .badges { display:inline-flex; gap:6px; margin-top:8px; }
+  .badge  { font-size:10px; font-weight:bold; padding:2px 8px;
+            border-radius:3px; border:1px solid; }
+  .badge-basc { color:#0C447C; background:#E6F1FB; border-color:#B5D4F4; }
+  .badge-iso  { color:#085041; background:#E1F5EE; border-color:#9FE1CB; }
+  .badge-conf { color:#712B13; background:#FAECE7; border-color:#F5C4B3; }
+
+  .doc-meta { background:#F8F9FB; border-bottom:1px solid #E4E7EC;
+              padding:10px 28px; display:flex; justify-content:space-between;
+              align-items:center; flex-wrap:wrap; gap:6px; }
+  .meta-item { font-size:11px; color:#555; }
+  .meta-item b { color:#1B4F8A; }
+  .folio { font-size:13px; font-weight:bold; color:#1B4F8A;
+           background:#E6F1FB; padding:3px 12px; border-radius:4px;
+           border:1px solid #B5D4F4; }
+
+  .section { border-bottom:1px solid #E4E7EC; }
+  .sec-head { padding:8px 28px; display:flex; align-items:center; gap:8px; }
+  .sec-head.blue   { background:#E6F1FB; border-left:4px solid #1B4F8A; }
+  .sec-head.teal   { background:#E1F5EE; border-left:4px solid #0F6E56; }
+  .sec-head.amber  { background:#FAEEDA; border-left:4px solid #854F0B; }
+  .sec-head.coral  { background:#FAECE7; border-left:4px solid #993C1D; }
+  .sec-head.purple { background:#EEEDFE; border-left:4px solid #3C3489; }
+  .sec-head.red    { background:#FCEBEB; border-left:4px solid #A32D2D; }
+  .sec-num { font-size:11px; font-weight:bold; width:20px; height:20px;
+             border-radius:50%; display:flex; align-items:center; justify-content:center;
+             border:1.5px solid currentColor; flex-shrink:0; }
+  .sec-num.blue   { color:#1B4F8A; }
+  .sec-num.teal   { color:#0F6E56; }
+  .sec-num.amber  { color:#854F0B; }
+  .sec-num.coral  { color:#993C1D; }
+  .sec-num.purple { color:#3C3489; }
+  .sec-num.red    { color:#A32D2D; }
+  .sec-label { font-size:12px; font-weight:bold; color:#1a1a1a; }
+
+  .sec-body { padding:14px 28px 16px; }
+  .field-grid { display:grid; gap:10px 16px; margin-bottom:10px; }
+  .fg1 { grid-template-columns:1fr; }
+  .fg2 { grid-template-columns:1fr 1fr; }
+  .fg3 { grid-template-columns:1fr 1fr 1fr; }
+  .field { display:flex; flex-direction:column; gap:3px; }
+  .field label { font-size:10px; font-weight:bold; color:#666;
+                 text-transform:uppercase; letter-spacing:0.04em; }
+  .field label .req { color:#A32D2D; }
+  .field input, .field select, .field textarea {
+    font-size:12px; padding:6px 8px; border:1px solid #D0D5DD;
+    border-radius:4px; background:#FAFAFA; color:#1a1a1a;
+    font-family:Arial,sans-serif; width:100%; box-sizing:border-box; }
+  .field textarea { resize:vertical; min-height:52px; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline:none; border-color:#1B4F8A; background:#fff;
+    box-shadow:0 0 0 2px rgba(27,79,138,0.12); }
+
+  /* ── CHECKBOXES — versión corregida sin onclick en label ── */
+  .chk-group { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+
+  /* El chip es un div con data-val; el JS maneja todo */
+  .chk-chip {
+    display:inline-flex; align-items:center; gap:5px;
+    padding:4px 10px; border:1px solid #D0D5DD; border-radius:4px;
+    font-size:11px; color:#333; background:#F8F9FB;
+    cursor:pointer; user-select:none; transition:background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .chk-chip:hover { border-color:#93B5D8; }
+  .chk-chip.active { background:#E6F1FB; border-color:#1B4F8A; color:#0C447C; font-weight:bold; }
+  .chk-box {
+    width:13px; height:13px; border:1.5px solid #AAA; border-radius:3px;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:9px; color:transparent; flex-shrink:0; background:#fff;
+    transition:all 0.12s;
+  }
+  .chk-chip.active .chk-box { border-color:#1B4F8A; background:#1B4F8A; color:#fff; }
+
+  .alert { padding:8px 12px; border-radius:4px; font-size:11px;
+           line-height:1.5; margin-top:10px; display:flex; gap:8px; }
+  .alert-basc  { background:#E6F1FB; border:1px solid #B5D4F4; color:#0C447C; }
+  .alert-coral { background:#FAECE7; border:1px solid #F5C4B3; color:#712B13; }
+  .alert-icon  { font-size:14px; flex-shrink:0; margin-top:1px; }
+
+  .inner-div { border:none; border-top:1px dashed #E0E4EA; margin:12px 0; }
+
+  .action-bar { padding:16px 28px; background:#F8F9FB;
+                border-top:1px solid #E4E7EC; display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { padding:8px 18px; border-radius:4px; font-size:12px; font-weight:bold;
+         cursor:pointer; font-family:Arial,sans-serif; border:none; }
+  .btn-primary   { background:#1B4F8A; color:#fff; }
+  .btn-secondary { background:#fff; color:#1B4F8A; border:1px solid #B5D4F4; }
+  .btn-clear     { background:#FCEBEB; color:#A32D2D; border:1px solid #F7C1C1; }
+
+  .email-footer { background:#1B4F8A; padding:12px 28px;
+                  display:flex; justify-content:space-between; align-items:center;
+                  flex-wrap:wrap; gap:8px; }
+  .ef-left  { color:#B5D4F4; font-size:10px; }
+  .ef-right { color:rgba(255,255,255,0.5); font-size:10px; }
+
+  .instruc { background:#FFFBF0; border:1px solid #FAC775; border-radius:6px;
+             padding:14px 20px; margin:20px auto; max-width:680px; font-size:11px;
+             color:#633806; line-height:1.6; }
+  .instruc h3 { margin:0 0 8px; font-size:13px; color:#412402; }
+  .instruc ol  { margin:0; padding-left:18px; }
+  .instruc li  { margin-bottom:4px; }
+
+  .sub-title { font-size:11px; font-weight:bold; margin-bottom:6px; }
+  .sub-title.teal { color:#0F6E56; }
+
+  #resultado-wrap { display:none; max-width:680px; margin:20px auto; }
+  .res-card { background:#fff; border:1px solid #D0D5DD; border-radius:6px; overflow:hidden; }
+  .res-head { background:#1B4F8A; padding:10px 20px; display:flex;
+              justify-content:space-between; align-items:center; }
+  .res-head span { color:#fff; font-size:13px; font-weight:bold; }
+  .res-asunto { padding:10px 16px; background:#F8F9FB; border-bottom:1px solid #E4E7EC;
+                font-size:11px; color:#555; }
+  #texto-resultado { width:100%; min-height:480px; padding:16px;
+                     font-family:monospace; font-size:11px; line-height:1.7;
+                     border:none; background:#fff; color:#1a1a1a;
+                     box-sizing:border-box; resize:vertical; }
+
+  @media(max-width:520px) {
+    .fg2,.fg3 { grid-template-columns:1fr; }
+    .doc-meta  { flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Instrucciones -->
+<div class="instruc" id="instruc-uso">
+  <h3>📋 Cómo usar esta plantilla — Equipo Comercial INTRAK</h3>
+  <ol>
+    <li>Llena todos los campos marcados con <span style="color:#A32D2D">*</span>. Haz clic en los chips de color para seleccionarlos.</li>
+    <li>Haz clic en <b>"Generar texto del correo"</b> para obtener el contenido estructurado.</li>
+    <li>Abre tu correo (Outlook o Gmail), crea un mensaje nuevo y <b>pega el texto generado</b> en el cuerpo.</li>
+    <li>Asunto sugerido: <code>SOL-TRANSP | INT-SOL-XXXX | [Empresa] | [Origen → Destino]</code></li>
+    <li>Envía a: <b>operaciones@intrak.com.co</b> — CC: <b>seguridad@intrak.com.co</b></li>
+    <li>El hilo de correo es la <b>evidencia de trazabilidad para auditoría BASC / ISO 9001</b>.</li>
+  </ol>
+</div>
+
+<!-- Formulario -->
+<div class="wrap">
+
+  <!-- Cabecera -->
+  <div class="header">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div class="header-brand">INTRAK S.A.S.</div>
+        <div class="header-sub">Transporte de Carga y Distribución</div>
+        <div class="header-title">Solicitud de Servicio de Transporte</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="badges">
+          <span class="badge badge-basc">BASC</span>
+          <span class="badge badge-iso">ISO 9001</span>
+          <span class="badge badge-conf">CONFIDENCIAL</span>
+        </div>
+        <div style="color:#B5D4F4;font-size:10px;margin-top:6px;">Área Comercial → Operaciones / Seguridad</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meta -->
+  <div class="doc-meta">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <span class="meta-item">Para: <b>operaciones@intrak.com.co</b></span>
+      <span class="meta-item">CC: <b>seguridad@intrak.com.co</b></span>
+      <span class="meta-item">Fecha: <b id="display-fecha">—</b></span>
+    </div>
+    <span class="folio" id="display-folio">INT-SOL-0001</span>
+  </div>
+
+  <!-- SECCIÓN 0 -->
+  <div class="section">
+    <div class="sec-head blue">
+      <span class="sec-num blue">0</span>
+      <span class="sec-label">Datos de la solicitud</span>
+    </div>
+    <div class="sec-body">
+      <div class="field-grid fg3">
+        <div class="field">
+          <label>Fecha de solicitud <span class="req">*</span></label>
+          <input type="date" id="f-fecha" oninput="actualizarMeta()">
+        </div>
+        <div class="field">
+          <label>Folio / Referencia <span class="req">*</span></label>
+          <input type="text" id="f-folio" placeholder="INT-SOL-0001" oninput="actualizarMeta()">
+        </div>
+        <div class="field">
+          <label>Ejecutivo comercial <span class="req">*</span></label>
+          <input type="text" id="f-ejecutivo" placeholder="Nombre completo">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1 -->
+  <div class="section">
+    <div class="sec-head blue">
+      <span class="sec-num blue">1</span>
+      <span class="sec-label">Datos del cliente (remitente) — Verificación BASC</span>
+    </div>
+    <div class="sec-body">
+      <div class="field-grid fg2">
+        <div class="field">
+          <label>Empresa / Razón Social <span class="req">*</span></label>
+          <input type="text" id="f-empresa" placeholder="Nombre o razón social">
+        </div>
+        <div class="field">
+          <label>NIT / RUT</label>
+          <input type="text" id="f-nit" placeholder="000.000.000-0">
+        </div>
+      </div>
+      <div class="field-grid fg3">
+        <div class="field">
+          <label>Persona de contacto <span class="req">*</span></label>
+          <input type="text" id="f-contacto" placeholder="Nombre completo">
+        </div>
+        <div class="field">
+          <label>Teléfono / Celular <span class="req">*</span></label>
+          <input type="tel" id="f-telefono" placeholder="+57 300 000 0000">
+        </div>
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input type="email" id="f-email-cliente" placeholder="correo@empresa.com">
+        </div>
+      </div>
+      <div class="alert alert-basc">
+        <span class="alert-icon">🔒</span>
+        <span><b>BASC:</b> Verificar que el cliente esté registrado en la base de clientes autorizados con lista de chequeo vigente. Nuevo cliente: activar protocolo de vinculación antes de confirmar el servicio.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2 -->
+  <div class="section">
+    <div class="sec-head teal">
+      <span class="sec-num teal">2</span>
+      <span class="sec-label">Detalles de la ruta y tiempos</span>
+    </div>
+    <div class="sec-body">
+      <div class="sub-title teal">ORIGEN</div>
+      <div class="field-grid fg2">
+        <div class="field">
+          <label>Dirección de recogida <span class="req">*</span></label>
+          <input type="text" id="f-origen" placeholder="Dirección completa">
+        </div>
+        <div class="field">
+          <label>Ciudad / Municipio <span class="req">*</span></label>
+          <input type="text" id="f-ciudad-origen" placeholder="Ciudad">
+        </div>
+      </div>
+      <div class="field-grid fg3">
+        <div class="field">
+          <label>Fecha de recogida <span class="req">*</span></label>
+          <input type="date" id="f-fecha-recogida">
+        </div>
+        <div class="field">
+          <label>Hora de recogida <span class="req">*</span></label>
+          <input type="time" id="f-hora-recogida">
+        </div>
+        <div class="field">
+          <label>Referencia adicional origen</label>
+          <input type="text" id="f-ref-origen" placeholder="Bodega, piso, etc.">
+        </div>
+      </div>
+      <hr class="inner-div">
+      <div class="sub-title teal">DESTINO</div>
+      <div class="field-grid fg2">
+        <div class="field">
+          <label>Dirección de entrega <span class="req">*</span></label>
+          <input type="text" id="f-destino" placeholder="Dirección completa">
+        </div>
+        <div class="field">
+          <label>Ciudad / Municipio <span class="req">*</span></label>
+          <input type="text" id="f-ciudad-destino" placeholder="Ciudad">
+        </div>
+      </div>
+      <div class="field-grid fg3">
+        <div class="field">
+          <label>Fecha de entrega comprometida</label>
+          <input type="date" id="f-fecha-entrega">
+        </div>
+        <div class="field">
+          <label>Hora de entrega</label>
+          <input type="time" id="f-hora-entrega">
+        </div>
+        <div class="field">
+          <label>Teléfono destinatario</label>
+          <input type="tel" id="f-tel-dest" placeholder="+57 300 000 0000">
+        </div>
+      </div>
+      <div class="field-grid fg1">
+        <div class="field">
+          <label>Nombre y datos del destinatario final</label>
+          <input type="text" id="f-destinatario" placeholder="Nombre — Contacto — Empresa">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3 -->
+  <div class="section">
+    <div class="sec-head amber">
+      <span class="sec-num amber">3</span>
+      <span class="sec-label">Descripción del servicio y mercancía</span>
+    </div>
+    <div class="sec-body">
+
+      <div class="field">
+        <label>Tipo de operación <span class="req">*</span></label>
+        <div class="chk-group" id="grp-tipo-op">
+          <div class="chk-chip" data-val="Importación"><span class="chk-box">✓</span>Importación</div>
+          <div class="chk-chip" data-val="Exportación"><span class="chk-box">✓</span>Exportación</div>
+          <div class="chk-chip" data-val="Nacional"><span class="chk-box">✓</span>Nacional</div>
+          <div class="chk-chip" data-val="Urbano / Última milla"><span class="chk-box">✓</span>Urbano / Última milla</div>
+          <div class="chk-chip" data-val="Cross-docking"><span class="chk-box">✓</span>Cross-docking</div>
+        </div>
+      </div>
+
+      <div class="field-grid fg2" style="margin-top:10px;">
+        <div class="field">
+          <label>Tipo de mercancía / servicio <span class="req">*</span></label>
+          <input type="text" id="f-mercancia" placeholder="Descripción de la mercancía">
+        </div>
+        <div class="field">
+          <label>Valor declarado (COP) <span class="req">*</span></label>
+          <input type="text" id="f-valor" placeholder="$ 0">
+        </div>
+      </div>
+
+      <div class="field-grid fg3">
+        <div class="field">
+          <label>Peso total estimado (kg)</label>
+          <input type="number" id="f-peso" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label>Volumen (m³)</label>
+          <input type="number" id="f-volumen" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div class="field">
+          <label>N° unidades / bultos</label>
+          <input type="number" id="f-unidades" placeholder="0" min="0">
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:10px;">
+        <label>Tipo de vehículo requerido <span class="req">*</span></label>
+        <div class="chk-group" id="grp-vehiculo">
+          <div class="chk-chip" data-val="Motocicleta"><span class="chk-box">✓</span>Motocicleta</div>
+          <div class="chk-chip" data-val="Camioneta / Furgón"><span class="chk-box">✓</span>Camioneta / Furgón</div>
+          <div class="chk-chip" data-val="NHR (2.5 ton)"><span class="chk-box">✓</span>NHR 2.5 ton</div>
+          <div class="chk-chip" data-val="NPR / Turbo (3-5 ton)"><span class="chk-box">✓</span>NPR / Turbo 3-5 ton</div>
+          <div class="chk-chip" data-val="NKR / Estacas (5-8 ton)"><span class="chk-box">✓</span>NKR / Estacas 5-8 ton</div>
+          <div class="chk-chip" data-val="Sencillo (10-15 ton)"><span class="chk-box">✓</span>Sencillo 10-15 ton</div>
+          <div class="chk-chip" data-val="Minimula (17 ton)"><span class="chk-box">✓</span>Minimula 17 ton</div>
+          <div class="chk-chip" data-val="Doble troque (25-30 ton)"><span class="chk-box">✓</span>Doble troque 25-30 ton</div>
+          <div class="chk-chip" data-val="Tractocamión"><span class="chk-box">✓</span>Tractocamión</div>
+          <div class="chk-chip" data-val="Contenedor 20 pies"><span class="chk-box">✓</span>Cont. 20"</div>
+          <div class="chk-chip" data-val="Contenedor 40 pies"><span class="chk-box">✓</span>Cont. 40"</div>
+          <div class="chk-chip" data-val="Refrigerado"><span class="chk-box">✓</span>Refrigerado</div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:10px;">
+        <label>¿Requiere manejo especial? <span class="req">*</span></label>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <div class="chk-chip" id="btn-manejo-si" data-manejo="si" onclick="setManejo('si')" style="padding:5px 16px;">
+            <span class="chk-box">✓</span>Sí
+          </div>
+          <div class="chk-chip" id="btn-manejo-no" data-manejo="no" onclick="setManejo('no')" style="padding:5px 16px;">
+            <span class="chk-box">✓</span>No
+          </div>
+        </div>
+      </div>
+
+      <div id="manejo-detalle" style="display:none;margin-top:8px;">
+        <div class="field">
+          <label>Tipo de manejo especial</label>
+          <div class="chk-group" id="grp-manejo">
+            <div class="chk-chip" data-val="Frágil"><span class="chk-box">✓</span>Frágil</div>
+            <div class="chk-chip" data-val="Refrigerado"><span class="chk-box">✓</span>Refrigerado</div>
+            <div class="chk-chip" data-val="Peligroso / MATPEL"><span class="chk-box">✓</span>Peligroso / MATPEL</div>
+            <div class="chk-chip" data-val="Alto valor"><span class="chk-box">✓</span>Alto valor</div>
+            <div class="chk-chip" data-val="Sobredimensionado"><span class="chk-box">✓</span>Sobredimensionado</div>
+          </div>
+        </div>
+        <div class="field" style="margin-top:6px;">
+          <label>Especificaciones adicionales</label>
+          <input type="text" id="f-manejo-obs" placeholder="Describe los requerimientos especiales">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4 -->
+  <div class="section">
+    <div class="sec-head coral">
+      <span class="sec-num coral">4</span>
+      <span class="sec-label">Activación de seguridad — BASC / ISO 9001</span>
+    </div>
+    <div class="sec-body">
+      <div class="field-grid fg2">
+        <div class="field">
+          <label>Nivel de riesgo percibido <span class="req">*</span></label>
+          <select id="f-riesgo">
+            <option value="">— Seleccionar —</option>
+            <option value="Bajo — Ruta establecida, cliente conocido">Bajo — Ruta establecida, cliente conocido</option>
+            <option value="Medio — Ruta nueva o mercancía sensible">Medio — Ruta nueva o mercancía sensible</option>
+            <option value="Alto — Alto valor, zona de riesgo o nuevo cliente">Alto — Alto valor, zona de riesgo o nuevo cliente</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>¿Requiere escolta?</label>
+          <select id="f-escolta">
+            <option value="No">No</option>
+            <option value="Sí — escolta propia">Sí — escolta propia</option>
+            <option value="Sí — escolta contratada">Sí — escolta contratada</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-top:10px;">
+        <label>Controles de seguridad a activar</label>
+        <div class="chk-group" id="grp-controles">
+          <div class="chk-chip" data-val="Rastreo GPS permanente"><span class="chk-box">✓</span>Rastreo GPS permanente</div>
+          <div class="chk-chip" data-val="Check-in en puntos de control"><span class="chk-box">✓</span>Check-in en puntos de control</div>
+          <div class="chk-chip" data-val="Verificación conductor BASC"><span class="chk-box">✓</span>Verificación conductor BASC</div>
+          <div class="chk-chip" data-val="Revisión preoperacional vehículo"><span class="chk-box">✓</span>Revisión preoperacional vehículo</div>
+          <div class="chk-chip" data-val="Inspección de carga en origen"><span class="chk-box">✓</span>Inspección de carga en origen</div>
+          <div class="chk-chip" data-val="Doble verificación de sellos"><span class="chk-box">✓</span>Doble verificación de sellos</div>
+        </div>
+      </div>
+      <div class="alert alert-coral" style="margin-top:10px;">
+        <span class="alert-icon">⚠</span>
+        <span><b>ISO 9001 / BASC:</b> Nivel MEDIO o ALTO: notificar al Área de Seguridad y Tráfico antes de asignar el vehículo. Este correo constituye evidencia documentada del proceso (ISO 9001:2015 cláusula 8.1 / BASC V6). Retención mínima: 3 años.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 5 -->
+  <div class="section">
+    <div class="sec-head purple">
+      <span class="sec-num purple">5</span>
+      <span class="sec-label">Observaciones y condiciones comerciales</span>
+    </div>
+    <div class="sec-body">
+      <div class="field-grid fg1">
+        <div class="field">
+          <label>Instrucciones especiales / condiciones acordadas</label>
+          <textarea id="f-observaciones" placeholder="Instrucciones de entrega, restricciones, documentos adicionales, condiciones especiales..."></textarea>
+        </div>
+      </div>
+      <div class="field-grid fg2" style="margin-top:8px;">
+        <div class="field">
+          <label>Tarifa acordada (COP)</label>
+          <input type="text" id="f-tarifa" placeholder="$ 0">
+        </div>
+        <div class="field">
+          <label>Forma de pago</label>
+          <select id="f-pago">
+            <option value="">— Seleccionar —</option>
+            <option>Contado</option>
+            <option>Crédito 30 días</option>
+            <option>Crédito 60 días</option>
+            <option>Anticipado</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 6 -->
+  <div class="section">
+    <div class="sec-head red">
+      <span class="sec-num red">6</span>
+      <span class="sec-label">Declaración y responsabilidad del solicitante</span>
+    </div>
+    <div class="sec-body">
+      <div class="field-grid fg2">
+        <div class="field">
+          <label>Nombre completo del solicitante <span class="req">*</span></label>
+          <input type="text" id="f-solicitante" placeholder="Nombre y apellidos">
+        </div>
+        <div class="field">
+          <label>Cargo</label>
+          <input type="text" id="f-cargo" placeholder="Ej: Ejecutivo Comercial">
+        </div>
+      </div>
+      <div style="margin-top:10px;padding:10px 12px;background:#F8F9FB;border:1px solid #E4E7EC;border-radius:4px;font-size:11px;color:#444;line-height:1.6;">
+        Al enviar este correo, el solicitante declara que la información suministrada es veraz, que el cliente cuenta con verificación BASC vigente o que se activará el protocolo de vinculación, y que la solicitud cumple con los procedimientos operativos de INTRAK S.A.S. (POE-OPS-007 / PRO-SEG-003). El correo enviado y su cadena de respuestas constituyen trazabilidad documental válida para auditoría BASC e ISO 9001:2015.
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de acciones -->
+  <div class="action-bar">
+    <button class="btn btn-primary" onclick="generarTexto()">✉ Generar texto del correo</button>
+    <button class="btn btn-secondary" onclick="limpiar()">↺ Nueva solicitud</button>
+    <button class="btn btn-clear" onclick="document.getElementById('instruc-uso').scrollIntoView({behavior:'smooth'})">? Ver instrucciones</button>
+  </div>
+
+  <div class="email-footer">
+    <span class="ef-left">INTRAK S.A.S. | Transporte de Carga y Distribución<br>Formato INT-COM-001 v2.0 | Área Comercial</span>
+    <span class="ef-right">Documento controlado BASC / ISO 9001<br>Retención: mínimo 3 años</span>
+  </div>
+
+</div>
+
+<!-- Área resultado -->
+<div id="resultado-wrap">
+  <div class="res-card">
+    <div class="res-head">
+      <span>✉ Texto listo — copiar y pegar en el correo</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" style="background:#E6F1FB;color:#0C447C;font-size:11px;padding:4px 12px;" onclick="copiarTexto()">Copiar</button>
+        <button class="btn" style="background:rgba(255,255,255,0.15);color:#fff;font-size:11px;padding:4px 12px;" onclick="document.getElementById('resultado-wrap').style.display='none'">Cerrar</button>
+      </div>
+    </div>
+    <div class="res-asunto"><b>Asunto sugerido:</b> <span id="asunto-sugerido" style="color:#1B4F8A;font-family:monospace;"></span></div>
+    <textarea id="texto-resultado" readonly></textarea>
+  </div>
+</div>
+
+<script>
+// ── Checkboxes: cada chip es un div independiente ──────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  // Adjuntar listener a todos los chips que NO son botones de manejo especial
+  document.querySelectorAll('.chk-group .chk-chip').forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      this.classList.toggle('active');
+    });
+  });
+});
+
+// ── Manejo especial (toggle exclusivo Sí/No) ──────────────────────
+function setManejo(v) {
+  var si = document.getElementById('btn-manejo-si');
+  var no = document.getElementById('btn-manejo-no');
+  var det = document.getElementById('manejo-detalle');
+  si.classList.toggle('active', v === 'si');
+  no.classList.toggle('active', v === 'no');
+  det.style.display = v === 'si' ? 'block' : 'none';
+}
+
+// ── Leer chips seleccionados ──────────────────────────────────────
+function getSelected(grpId) {
+  var chips = document.querySelectorAll('#' + grpId + ' .chk-chip.active');
+  var vals = Array.from(chips).map(function(c) { return c.dataset.val; });
+  return vals.length ? vals.join(' | ') : '(ninguno)';
+}
+
+// ── Leer campo de texto ───────────────────────────────────────────
+function v(id) {
+  var el = document.getElementById(id);
+  return el ? (el.value || '').trim() || '—' : '—';
+}
+
+function fmtFecha(d) {
+  if (!d || d === '—') return '—';
+  var p = d.split('-'); return p[2] + '/' + p[1] + '/' + p[0];
+}
+function fmtHora(t) { return t || '—'; }
+
+function actualizarMeta() {
+  var fecha = document.getElementById('f-fecha').value;
+  var folio = document.getElementById('f-folio').value;
+  if (fecha) {
+    var p = fecha.split('-');
+    document.getElementById('display-fecha').textContent = p[2] + '/' + p[1] + '/' + p[0];
+  }
+  if (folio) document.getElementById('display-folio').textContent = folio;
+}
+
+// ── Generar texto del correo ──────────────────────────────────────
+function generarTexto() {
+  var folio = v('f-folio') !== '—' ? v('f-folio') : 'INT-SOL-XXX';
+  var empresa = v('f-empresa');
+  var origen = v('f-ciudad-origen');
+  var destino = v('f-ciudad-destino');
+  var manejoSi = document.getElementById('btn-manejo-si').classList.contains('active');
+  var manejo = manejoSi ? 'Sí' : 'No';
+  var ts = new Date().toLocaleString('es-CO');
+
+  document.getElementById('asunto-sugerido').textContent =
+    'SOL-TRANSP | ' + folio + ' | ' + empresa + ' | ' + origen + ' → ' + destino;
+
+  var txt =
+'════════════════════════════════════════════════════\n' +
+'  INTRAK S.A.S. — SOLICITUD DE SERVICIO DE TRANSPORTE\n' +
+'  Folio: ' + folio + ' | Generado: ' + ts + '\n' +
+'  Área Comercial → Operaciones / Seguridad y Tráfico\n' +
+'  Clasificación: CONFIDENCIAL | BASC | ISO 9001\n' +
+'════════════════════════════════════════════════════\n\n' +
+'Cordial saludo, equipo de Operaciones.\n\n' +
+'Se remite formalmente la siguiente solicitud de servicio de transporte\n' +
+'para su revisión, asignación de unidad vehicular y activación del\n' +
+'protocolo de seguridad correspondiente.\n\n' +
+'────────────────────────────────────────────────────\n' +
+'  SECCIÓN 0 — DATOS DE LA SOLICITUD\n' +
+'────────────────────────────────────────────────────\n' +
+'  Folio / Referencia   : ' + folio + '\n' +
+'  Fecha de solicitud   : ' + fmtFecha(v('f-fecha')) + '\n' +
+'  Ejecutivo comercial  : ' + v('f-ejecutivo') + '\n\n' +
+'────────────────────────────────────────────────────\n' +
+'  SECCIÓN 1 — DATOS DEL CLIENTE (REMITENTE)\n' +
+'  [!] VERIFICACION BASC OBLIGATORIA\n' +
+'────────────────────────────────────────────────────\n' +
+'  Empresa / Razon Social : ' + v('f-empresa') + '\n' +
+'  NIT / RUT              : ' + v('f-nit') + '\n' +
+'  Persona de contacto    : ' + v('f-contacto') + '\n' +
+'  Telefono / Celular     : ' + v('f-telefono') + '\n' +
+'  Correo electronico     : ' + v('f-email-cliente') + '\n\n' +
+'  [!] Verificar estado BASC antes de confirmar el servicio.\n\n' +
+'────────────────────────────────────────────────────\n' +
+'  SECCIÓN 2 — DETALLES DE RUTA Y TIEMPOS\n' +
+'────────────────────────────────────────────────────\n' +
+'  ORIGEN\n' +
+'  Direccion de recogida  : ' + v('f-origen') + '\n' +
+'  Ciudad / Municipio     : ' + v('f-ciudad-origen') + '\n' +
+'  Referencia adicional   : ' + v('f-ref-origen') + '\n' +
+'  Fecha de recogida      : ' + fmtFecha(v('f-fecha-recogida')) + '\n' +
+'  Hora de recogida       : ' + fmtHora(v('f-hora-recogida')) + '\n\n' +
+'  DESTINO\n' +
+'  Direccion de entrega   : ' + v('f-destino') + '\n' +
+'  Ciudad / Municipio     : ' + v('f-ciudad-destino') + '\n' +
+'  Destinatario final     : ' + v('f-destinatario') + '\n' +
+'  Telefono destinatario  : ' + v('f-tel-dest') + '\n' +
+'  Fecha de entrega       : ' + fmtFecha(v('f-fecha-entrega')) + '\n' +
+'  Hora de entrega        : ' + fmtHora(v('f-hora-entrega')) + '\n\n' +
+'────────────────────────────────────────────────────\n' +
+'  SECCIÓN 3 — DESCRIPCION DEL SERVICIO Y MERCANCIA\n' +
+'────────────────────────────────────────────────────\n' +
+'  Tipo de operacion      : ' + getSelected('grp-tipo-op') + '\n' +
+'  Tipo de mercancia      : ' + v('f-mercancia') + '\n' +
+'  Valor declarado (COP)  : ' + v('f-valor') + '\n' +
+'  Peso total (kg)        : ' + v('f-peso') + '\n' +
+'  Volumen (m3)           : ' + v('f-volumen') + '\n' +
+'  N° unidades / bultos   : ' + v('f-unidades') + '\n' +
+'  Vehiculo requerido     : ' + getSelected('grp-vehiculo') + '\n' +
+'  Manejo especial        : ' + manejo +
+(manejoSi ? '\n  Tipo manejo especial   : ' + getSelected('grp-manejo') +
+            '\n  Especificaciones       : ' + v('f-manejo-obs') : '') + '\n\n' +
+'────────────────────────────────────────────────────\n' +
+'  SECCIÓN 4 — ACTIVACION DE SEGURIDAD | BASC / ISO 9001\n' +
+'────────────────────────────────────────────────────\n' +
+'  Nivel de riesgo        : ' + v('f-riesgo') + '\n' +
+'  Escolta requerida      : ' + v('f-escolta') + '\n' +
+'  Controles a activar    : ' + getSelected('grp-controles') + '\n\n' +
+'  [!] Nivel MEDIO o ALTO: notificar a Seguridad y Trafico\n' +
+'      ANTES de asignar el vehiculo.\n\n' +
+'────────────────────────────────────────────────────\n' +
+'  SECCIÓN 5 — CONDICIONES COMERCIALES\n' +
+'────────────────────────────────────────────────────\n' +
+'  Instrucciones entrega  : ' + v('f-observaciones') + '\n' +
+'  Tarifa acordada (COP)  : ' + v('f-tarifa') + '\n' +
+'  Forma de pago          : ' + v('f-pago') + '\n\n' +
+'────────────────────────────────────────────────────\n' +
+'  SECCIÓN 6 — DECLARACION DEL SOLICITANTE\n' +
+'────────────────────────────────────────────────────\n' +
+'  Solicitante            : ' + v('f-solicitante') + '\n' +
+'  Cargo                  : ' + v('f-cargo') + '\n\n' +
+'  El solicitante declara que la informacion es veraz, que el cliente\n' +
+'  cuenta con verificacion BASC vigente (o se activara el protocolo\n' +
+'  de vinculacion) y que la solicitud cumple con POE-OPS-007 / PRO-SEG-003.\n\n' +
+'════════════════════════════════════════════════════\n' +
+'  INTRAK S.A.S. | Formato INT-COM-001 v2.0\n' +
+'  Documento controlado: BASC V6 / ISO 9001:2015 clausula 8.1\n' +
+'  Conservar minimo 3 anios en archivo de correos corporativos.\n' +
+'════════════════════════════════════════════════════';
+
+  document.getElementById('texto-resultado').value = txt;
+  document.getElementById('resultado-wrap').style.display = 'block';
+  document.getElementById('resultado-wrap').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copiarTexto() {
+  var ta = document.getElementById('texto-resultado');
+  ta.select();
+  try {
+    navigator.clipboard.writeText(ta.value).then(function() {
+      alert('Texto copiado. Pégalo en el cuerpo de tu correo en Outlook o Gmail.');
+    });
+  } catch(e) {
+    document.execCommand('copy');
+    alert('Texto copiado. Pégalo en el cuerpo de tu correo.');
+  }
+}
+
+function limpiar() {
+  document.querySelectorAll('input, select, textarea').forEach(function(el) { el.value = ''; });
+  document.querySelectorAll('.chk-chip.active').forEach(function(c) { c.classList.remove('active'); });
+  document.getElementById('manejo-detalle').style.display = 'none';
+  document.getElementById('resultado-wrap').style.display = 'none';
+  var hoy = new Date();
+  var y = hoy.getFullYear(), m = String(hoy.getMonth()+1).padStart(2,'0'), d = String(hoy.getDate()).padStart(2,'0');
+  document.getElementById('f-fecha').value = y + '-' + m + '-' + d;
+  var folio = 'INT-SOL-' + y + m + String(Math.floor(Math.random()*999)+1).padStart(3,'0');
+  document.getElementById('f-folio').value = folio;
+  document.getElementById('display-folio').textContent = folio;
+  actualizarMeta();
+}
+
+// Init
+(function() {
+  var hoy = new Date();
+  var y = hoy.getFullYear(), m = String(hoy.getMonth()+1).padStart(2,'0'), d = String(hoy.getDate()).padStart(2,'0');
+  document.getElementById('f-fecha').value = y + '-' + m + '-' + d;
+  var folio = 'INT-SOL-' + y + m + String(Math.floor(Math.random()*999)+1).padStart(3,'0');
+  document.getElementById('f-folio').value = folio;
+  document.getElementById('display-folio').textContent = folio;
+  actualizarMeta();
+})();
+</script>
+</body>
+</html>
